@@ -256,7 +256,11 @@ variable "web_chat_channel" {
 }
 
 variable "connections" {
-  description = "OAuth connection settings of the bot, used by the bot to obtain tokens on behalf of the user from an identity provider."
+  description = <<-EOT
+    OAuth connection settings of the bot, used by the bot to obtain tokens on behalf of the user from an identity provider.
+
+    `scopes` is declared once here and mirrored into `parameters.scopes` for you. Azure stores the scope list twice — `properties.scopes`, which every tool displays, and `properties.parameters[].scopes`, which the Bot Framework token service actually requests — and the provider updates only the first. Mirroring it makes the effective copy a tracked attribute, so adding a scope to an existing connection takes effect instead of applying cleanly and changing nothing. An explicit `parameters.scopes` key overrides the mirror.
+  EOT
   type = list(object({
     name                  = string
     service_provider_name = string
