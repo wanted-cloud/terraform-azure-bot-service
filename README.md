@@ -19,13 +19,13 @@ The following requirements are needed by this module:
 
 - <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) (>= 1.9)
 
-- <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) (>= 4.20.0)
+- <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) (5.7.0)
 
 ## Providers
 
 The following providers are used by this module:
 
-- <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) (>= 4.20.0)
+- <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) (5.7.0)
 
 ## Required Inputs
 
@@ -78,6 +78,8 @@ Default: `""`
 ### <a name="input_connections"></a> [connections](#input\_connections)
 
 Description: OAuth connection settings of the bot, used by the bot to obtain tokens on behalf of the user from an identity provider.
+
+`scopes` is declared once here and mirrored into `parameters.scopes` for you. Azure stores the scope list twice — `properties.scopes`, which every tool displays, and `properties.parameters[].scopes`, which the Bot Framework token service actually requests — and the provider updates only the first. Mirroring it makes the effective copy a tracked attribute, so adding a scope to an existing connection takes effect instead of applying cleanly and changing nothing. An explicit `parameters.scopes` key overrides the mirror.
 
 Type:
 
@@ -471,19 +473,19 @@ Description: Resource group the Azure Bot Service lives in.
 
 The following resources are used by this module:
 
-- [azurerm_bot_channel_alexa.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/bot_channel_alexa) (resource)
-- [azurerm_bot_channel_direct_line_speech.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/bot_channel_direct_line_speech) (resource)
-- [azurerm_bot_channel_directline.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/bot_channel_directline) (resource)
-- [azurerm_bot_channel_email.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/bot_channel_email) (resource)
-- [azurerm_bot_channel_facebook.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/bot_channel_facebook) (resource)
-- [azurerm_bot_channel_line.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/bot_channel_line) (resource)
-- [azurerm_bot_channel_ms_teams.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/bot_channel_ms_teams) (resource)
-- [azurerm_bot_channel_slack.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/bot_channel_slack) (resource)
-- [azurerm_bot_channel_sms.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/bot_channel_sms) (resource)
-- [azurerm_bot_channel_web_chat.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/bot_channel_web_chat) (resource)
-- [azurerm_bot_connection.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/bot_connection) (resource)
-- [azurerm_bot_service_azure_bot.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/bot_service_azure_bot) (resource)
-- [azurerm_resource_group.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/resource_group) (data source)
+- [azurerm_bot_channel_alexa.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/bot_channel_alexa) (resource)
+- [azurerm_bot_channel_direct_line_speech.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/bot_channel_direct_line_speech) (resource)
+- [azurerm_bot_channel_directline.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/bot_channel_directline) (resource)
+- [azurerm_bot_channel_email.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/bot_channel_email) (resource)
+- [azurerm_bot_channel_facebook.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/bot_channel_facebook) (resource)
+- [azurerm_bot_channel_line.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/bot_channel_line) (resource)
+- [azurerm_bot_channel_ms_teams.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/bot_channel_ms_teams) (resource)
+- [azurerm_bot_channel_slack.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/bot_channel_slack) (resource)
+- [azurerm_bot_channel_sms.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/bot_channel_sms) (resource)
+- [azurerm_bot_channel_web_chat.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/bot_channel_web_chat) (resource)
+- [azurerm_bot_connection.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/bot_connection) (resource)
+- [azurerm_bot_service_azure_bot.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/bot_service_azure_bot) (resource)
+- [azurerm_resource_group.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/data-sources/resource_group) (data source)
 
 ## Usage
 
